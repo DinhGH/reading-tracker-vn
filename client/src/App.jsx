@@ -6,6 +6,8 @@ import ArticleList from "./components/ArticleList";
 import SessionList from "./components/SessionList";
 import "./App.css";
 
+const SERVER_URL = import.meta.env.VITE_SERVER_URL || "http://localhost:5000";
+
 function App() {
   const [articles, setArticles] = useState([]);
   const [sessions, setSessions] = useState([]);
@@ -17,9 +19,9 @@ function App() {
     try {
       const [articlesResponse, sessionsResponse, statsResponse] =
         await Promise.all([
-          axios.get("http://localhost:5000/api/articles"),
-          axios.get("http://localhost:5000/api/sessions"),
-          axios.get("http://localhost:5000/api/stats"),
+          axios.get(`${SERVER_URL}/api/articles`),
+          axios.get(`${SERVER_URL}/api/sessions`),
+          axios.get(`${SERVER_URL}/api/stats`),
         ]);
 
       setArticles(articlesResponse.data.data || []);
@@ -41,7 +43,7 @@ function App() {
 
   // Initialize Socket.io connection and fetch initial data
   useEffect(() => {
-    const newSocket = io("http://localhost:5000");
+    const newSocket = io(SERVER_URL);
 
     newSocket.on("connect", () => {
       console.log("Connected to server");

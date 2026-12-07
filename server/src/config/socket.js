@@ -7,7 +7,12 @@ let io;
 function initializeSocketServer(httpServer) {
   io = new Server(httpServer, {
     cors: {
-      origin: "http://localhost:5173", // Adjust this to the frontend's origin in production
+      origin: [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
+      ],
       methods: ["GET", "POST"],
     },
   });
